@@ -53,7 +53,7 @@ export const TAG_CLASS =
   "inline-flex items-center border border-current/25 px-2.5 pt-1 pb-0.5 text-[10px] font-semibold whitespace-nowrap uppercase tracking-[0.22em]";
 export const FIELD_CLASS =
   "h-10 w-full min-w-0 border border-input bg-transparent px-3.5 text-[15px] text-foreground outline-none transition-colors placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted-foreground";
-export const HERO_IMAGE_CLASS = "-z-20 object-cover object-[45%_50%]";
+export const HERO_IMAGE_CLASS = "-z-20 object-cover object-[68%_50%]";
 export const TILE_IMAGE_CLASS = "relative min-h-64 border border-border";
 export const TILE_IMAGE_SIZES = "(min-width: 768px) 33vw, 100vw";
 export const CARD_IMAGE_SIZES = "(min-width: 1280px) 400px, (min-width: 640px) 50vw, 100vw";
