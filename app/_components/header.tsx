@@ -1,24 +1,25 @@
 import Link from "next/link";
 import HeaderFrame from "@/app/_components/header-frame";
+import HeaderSearch from "@/app/_components/header-search";
 import Logo from "@/app/_components/logo";
-import ModeToggle from "@/app/_components/mode-toggle";
-import Navigation from "@/app/_components/navigation";
+import NavLink from "@/app/_components/nav-link";
+import SiteMenu from "@/app/_components/site-menu";
 import { APP_NAME } from "@/app/_lib/constants";
 
 function Header() {
   return (
     <HeaderFrame>
-      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-8 gap-y-2 py-4 sm:py-5">
+      <div className="relative mx-auto flex h-full max-w-7xl items-center justify-between gap-6">
         <Link href="/" aria-label={`${APP_NAME}, home`} className="shrink-0">
           <Logo size="sm" className="sm:hidden" />
           <Logo size="md" className="hidden sm:inline-flex" />
         </Link>
-        <div className="order-last flex w-full justify-center sm:order-0 sm:w-auto sm:flex-1 sm:justify-end">
-          <Navigation />
-        </div>
-        <div className="flex items-center gap-4">
-          <span aria-hidden="true" className="hidden h-8 w-px bg-border sm:block" />
-          <ModeToggle />
+        <HeaderSearch />
+        <div className="flex items-center gap-4 sm:gap-6">
+          <div className="hidden sm:block">
+            <NavLink name="Guest area" href="/account" />
+          </div>
+          <SiteMenu />
         </div>
       </div>
     </HeaderFrame>

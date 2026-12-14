@@ -23,6 +23,16 @@ type AccountNavItem = NavItem & {
 
 type NavLinkProps = NavItem;
 
+type MenuButtonProps = import("react").ComponentProps<"button"> & {
+  isOpen: boolean;
+};
+
+type SiteMenuLinkProps = NavItem & {
+  number: string;
+  isActive: boolean;
+  onNavigate: () => void;
+};
+
 type AccountLinkProps = AccountNavItem & {
   collapsed: boolean;
   onNavigate?: () => void;
@@ -113,6 +123,26 @@ type CarouselButtonProps = {
   direction: "previous" | "next";
   label: string;
   onClick: () => void;
+};
+
+type SearchOption = {
+  value: string;
+  label: string;
+};
+
+type HeaderSearchField = {
+  name: string;
+  label: string;
+  options: SearchOption[];
+};
+
+type HeaderSearchSelectProps = {
+  field: HeaderSearchField;
+};
+
+type BookingSelectProps = {
+  field: HeaderSearchField;
+  id: string;
 };
 
 type BookingFieldProps = {
