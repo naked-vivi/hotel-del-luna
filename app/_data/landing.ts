@@ -1,7 +1,7 @@
 export const HERO_COPY = {
   titleLines: ["Where the night", "comes to rest"],
   description:
-    "Hotel del Luna opens its doors at dusk. Wooden cabins among the pines, a still lake that holds the moon, and a front desk that stays awake until morning.",
+    "Hotel del Luna opens its doors at dusk. Quiet rooms above the lake, a pool that stays warm all night, and a front desk that stays awake until morning.",
 };
 
 export const HEADER_SEARCH_FIELDS: HeaderSearchField[] = [
@@ -48,31 +48,31 @@ export const SHOWCASE_PLACES: ShowcasePlace[] = [
     alt: "A stone fire pit burning outside a timber cabin at blue hour, with blankets on the benches",
   },
   {
-    title: "The reading room",
-    description: "A quiet armchair, a reading lamp and a window on the lake. Borrow any book and take it back to your cabin.",
-    image: "/images/grounds-reading-room.jpg",
-    alt: "A grey armchair and reading lamp beside a large window onto a misty lake and snowy pines",
+    title: "The lounge",
+    description: "Low velvet sofas around the fire and the mountains in every window. Stay for one drink, or for the rest of the night.",
+    image: "/images/grounds-lounge.jpg",
+    alt: "A stone fireplace and velvet sofas in a double-height lounge facing snowy mountains",
   },
 ];
 
 export const AFTER_DARK_MOMENTS: AfterDarkMoment[] = [
   {
-    title: "Candlelit suppers",
-    description: "Dinner is served at one long table on the lake deck, by candlelight, from eight until late.",
-    image: "/images/after-dark-supper.jpg",
-    alt: "A table set with white linen and candles on a lake deck at blue hour",
+    title: "Thermal pool",
+    description: "A heated pool open to the night air, warm from dusk till dawn. Robes and tea wait by the steps.",
+    image: "/images/after-dark-spa.jpg",
+    alt: "A steaming, softly lit infinity pool below snowy peaks at night",
   },
   {
-    title: "The lake sauna",
-    description: "A small timber sauna at the end of the jetty, warm from dusk. The lake is there when you need it.",
-    image: "/images/after-dark-sauna.jpg",
-    alt: "A small timber sauna with a glass front at the end of a jetty on a misty lake",
+    title: "Candlelit dinners",
+    description: "Dinner is served from eight by candlelight, with the mountains in every window.",
+    image: "/images/after-dark-dining.jpg",
+    alt: "A candlelit dining room with tall windows onto moonlit snowy mountains",
   },
   {
-    title: "Moonlit walks",
-    description: "A lantern-lit boardwalk along the shore, from the cabins to the lake. Ask the desk for a flask of tea.",
-    image: "/images/after-dark-walk.jpg",
-    alt: "A boardwalk lined with small lanterns along a misty lake at blue hour",
+    title: "The moon bar",
+    description: "A quiet bar that stays open until the last guest goes to bed. Ask for the house tea, or something stronger.",
+    image: "/images/after-dark-bar.jpg",
+    alt: "A backlit stone bar with velvet stools and a full moon over the mountains",
   },
 ];
 
@@ -137,7 +137,7 @@ export const HOUSE_STATS: HouseStat[] = [
 
 export const HOUSE_IMAGES = [
   { image: "/images/house-bedroom.jpg", alt: "A calm bedroom with a large window onto a misty lake and snowy pines" },
-  { image: "/images/front-desk.jpg", alt: "The reception desk with brass Hotel del Luna letters and a window onto the snowy lake" },
+  { image: "/images/front-desk.jpg", alt: "The reception: a dark marble desk before a backlit stone wall with brass Hotel del Luna letters" },
 ];
 
 export const GUEST_NOTES: GuestNote[] = [
@@ -168,7 +168,7 @@ export const CLOSING_COPY = {
   title: "Stay the night",
   description: "The front desk is open from dusk till dawn. Choose a cabin and we will hold it for you.",
   image: "/images/reservation.jpg",
-  alt: "Three timber cabins glowing on the shore of a misty lake at blue hour",
+  alt: "A five-star hotel glowing above an infinity pool, with snowy mountains under the moon",
 };
 
 export const FOOTER_VISIT_NOTES = ["Check-in from 15:00", "Check-out by 11:00", "The front desk is open all night"];

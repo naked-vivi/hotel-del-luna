@@ -5,7 +5,7 @@ import { SHOWCASE_PLACES } from "@/app/_data/landing";
 import { SECTION_CONTAINER_CLASS } from "@/app/_lib/constants";
 
 function Showcase() {
-  const [lakeDeck, firePit, readingRoom] = SHOWCASE_PLACES;
+  const [lakeDeck, firePit, lounge] = SHOWCASE_PLACES;
 
   return (
     <section aria-label="The grounds" className={cn(SECTION_CONTAINER_CLASS, "py-24 sm:py-32")}>
@@ -23,7 +23,7 @@ function Showcase() {
           imageClassName="aspect-3/4"
         />
         <ShowcaseItem
-          place={readingRoom}
+          place={lounge}
           className="lg:col-span-4 lg:col-start-9 lg:row-start-1"
           imageClassName="aspect-4/5"
         />
