@@ -3,11 +3,11 @@
 import Link from "next/link";
 import CloudedMoon from "@/app/_components/clouded-moon";
 import { Button } from "@/app/_components/ui/button";
-import { EYEBROW_CLASS } from "@/app/_lib/constants";
+import { EYEBROW_CLASS, PAGE_CONTAINER_CLASS } from "@/app/_lib/constants";
 
 export default function Error({ retry }: ErrorPageProps) {
   return (
-    <div role="alert" className="flex min-h-[50svh] flex-col items-center justify-center gap-8 py-10 text-center">
+    <div role="alert" className={`${PAGE_CONTAINER_CLASS} flex min-h-[50svh] flex-col items-center justify-center gap-8 text-center`}>
       <CloudedMoon className="w-full max-w-72" />
       <div className="space-y-3">
         <p className={EYEBROW_CLASS}>Something went wrong</p>

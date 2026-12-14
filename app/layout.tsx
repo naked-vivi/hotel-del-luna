@@ -36,9 +36,7 @@ export default function RootLayout({ children }: ChildrenProps) {
       </head>
       <body className="relative isolate flex min-h-svh flex-col">
         <Header />
-        <main className="flex-1 px-4 py-10 sm:px-8 sm:py-14">
-          <div className="mx-auto max-w-7xl">{children}</div>
-        </main>
+        <main className="flex-1">{children}</main>
         <Footer />
       </body>
     </html>
