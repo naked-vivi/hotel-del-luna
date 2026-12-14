@@ -19,7 +19,7 @@ function Hero() {
         placeholder="blur"
         sizes="100vw"
         className={cn(HERO_IMAGE_CLASS, "dark:hidden")}
-        alt="A timber and glass lodge on snowy rocks above a misty lake at sunrise"
+        alt="A stone and glass villa hotel with an infinity pool above a misty lake at sunrise"
       />
       <Image
         src={heroNight}
@@ -28,9 +28,9 @@ function Hero() {
         placeholder="blur"
         sizes="100vw"
         className={cn(HERO_IMAGE_CLASS, "hidden dark:block")}
-        alt="The same timber and glass lodge on snowy rocks above the lake at night, under the moon"
+        alt="The same villa hotel at night under the moon, its windows and pool lit"
       />
-      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-linear-to-b from-background/55 via-transparent to-background/80" />
+      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-linear-to-b from-background/30 via-transparent to-background/80" />
 
       <div className={cn(SECTION_CONTAINER_CLASS, "flex flex-1 flex-col justify-end gap-10 pt-44 pb-12 sm:pb-16")}>
         <div className="grid gap-8 lg:grid-cols-[auto_1fr] lg:items-end">
