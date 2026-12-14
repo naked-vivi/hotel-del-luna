@@ -3,6 +3,7 @@ import { cn } from "cn";
 import heroDay from "@/public/images/hero-day.jpg";
 import heroNight from "@/public/images/hero-night.jpg";
 import BookingBar from "@/app/_components/landing/booking-bar";
+import HeroSky from "@/app/_components/landing/hero-sky";
 import { HERO_COPY } from "@/app/_data/landing";
 import { HERO_IMAGE_CLASS, SECTION_CONTAINER_CLASS } from "@/app/_lib/constants";
 
@@ -19,7 +20,7 @@ function Hero() {
         placeholder="blur"
         sizes="100vw"
         className={cn(HERO_IMAGE_CLASS, "dark:hidden")}
-        alt="A stone and glass villa hotel with an infinity pool above a misty lake at sunrise"
+        alt="A wooden cabin with a glass gable on an ice-blue lake below snowy, pine-forested mountains"
       />
       <Image
         src={heroNight}
@@ -28,9 +29,10 @@ function Hero() {
         placeholder="blur"
         sizes="100vw"
         className={cn(HERO_IMAGE_CLASS, "hidden dark:block")}
-        alt="The same villa hotel at night under the moon, its windows and pool lit"
+        alt="The same wooden cabin at night, its windows glowing above the dark lake"
       />
-      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-linear-to-b from-background/30 via-transparent to-background/80" />
+      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-linear-to-b from-background/60 via-transparent to-background/80 max-sm:via-background/55 dark:from-background/30" />
+      <HeroSky />
 
       <div className={cn(SECTION_CONTAINER_CLASS, "flex flex-1 flex-col justify-end gap-10 pt-44 pb-12 sm:pb-16")}>
         <div className="grid gap-8 lg:grid-cols-[auto_1fr] lg:items-end">
