@@ -24,6 +24,14 @@ export function CloseIcon(props: IconProps) {
   return <Icon {...props}><path d="M6 6L18 18M18 6L6 18" /></Icon>;
 }
 
+export function CheckIcon(props: IconProps) {
+  return <Icon {...props}><path d="M5 12.5L10 17.5L19 7" /></Icon>;
+}
+
+export function ChevronDownIcon(props: IconProps) {
+  return <Icon {...props}><path d="M6 9.5L12 15.5L18 9.5" /></Icon>;
+}
+
 export function ChevronLeftIcon(props: IconProps) {
   return <Icon {...props}><path d="M14.5 6L8.5 12L14.5 18" /></Icon>;
 }
