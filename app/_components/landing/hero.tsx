@@ -1,43 +1,54 @@
 import Image from "next/image";
 import { cn } from "cn";
-import bg from "@/public/bg.png";
+import heroDay from "@/public/images/hero-day.jpg";
+import heroNight from "@/public/images/hero-night.jpg";
 import BookingBar from "@/app/_components/landing/booking-bar";
-import NightSky from "@/app/_components/landing/night-sky";
 import { HERO_COPY } from "@/app/_data/landing";
-import { EYEBROW_CLASS, SECTION_CONTAINER_CLASS } from "@/app/_lib/constants";
+import { HERO_IMAGE_CLASS, SECTION_CONTAINER_CLASS } from "@/app/_lib/constants";
 
 function Hero() {
   return (
     <section
       aria-labelledby="hero-title"
-      className="dark relative isolate flex min-h-svh flex-col overflow-hidden bg-background text-foreground"
+      className="relative isolate -mt-20 flex min-h-svh flex-col overflow-hidden bg-background text-foreground"
     >
       <Image
-        src={bg}
+        src={heroDay}
         fill
         preload
         placeholder="blur"
         sizes="100vw"
-        className="-z-20 object-cover object-[50%_45%]"
-        alt="A lit wooden cabin beside a still lake, with misty mountains behind"
+        className={cn(HERO_IMAGE_CLASS, "dark:hidden")}
+        alt="A timber cabin on a still lake in soft morning light, mirrored in the water"
       />
-      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-linear-to-b from-primary-975/85 via-primary-975/40 to-primary-975/90" />
-      <NightSky />
+      <Image
+        src={heroNight}
+        fill
+        preload
+        placeholder="blur"
+        sizes="100vw"
+        className={cn(HERO_IMAGE_CLASS, "hidden dark:block")}
+        alt="A timber cabin glowing on a still lake under the moon, mirrored in the water"
+      />
+      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-linear-to-b from-background/55 via-transparent to-background/80" />
 
-      <div className={cn(SECTION_CONTAINER_CLASS, "flex flex-1 flex-col justify-end gap-10 pt-44 pb-10 sm:pb-14")}>
-        <div className="grid gap-8 lg:grid-cols-[1.5fr_1fr] lg:items-end">
-          <div className="space-y-6">
-            <p className={EYEBROW_CLASS}>{HERO_COPY.eyebrow}</p>
-            <h1
-              id="hero-title"
-              className="max-w-4xl text-5xl leading-[1.02] font-extralight tracking-[0.01em] text-balance sm:text-7xl lg:text-8xl"
-            >
-              {HERO_COPY.title}
-            </h1>
-          </div>
-          <p className="max-w-md text-[15px] leading-relaxed text-foreground/80 lg:justify-self-end">{HERO_COPY.description}</p>
+      <div className={cn(SECTION_CONTAINER_CLASS, "flex flex-1 flex-col justify-end gap-10 pt-44 pb-12 sm:pb-16")}>
+        <div className="grid gap-8 lg:grid-cols-[auto_1fr] lg:items-end">
+          <h1
+            id="hero-title"
+            className="text-5xl leading-[0.95] font-extralight tracking-[-0.01em] sm:text-8xl xl:text-[7.5rem]"
+          >
+            {HERO_COPY.titleLines.map((line) => (
+              <span key={line} className="block sm:whitespace-nowrap">
+                {line}
+              </span>
+            ))}
+          </h1>
+          <p className="max-w-sm text-[15px] leading-relaxed text-foreground/85 lg:justify-self-end lg:pb-3">{HERO_COPY.description}</p>
         </div>
-        <BookingBar />
+        <div className="lg:hidden">
+          <BookingBar />
+        </div>
       </div>
     </section>
   );
