@@ -1,27 +1,30 @@
-"use client"
-import { useState } from 'react';
+"use client";
 
-interface TextExpanderProps {
-  children: string;
-}
+import { useState } from "react";
+import { truncateWords } from "@/app/_lib/helpers";
 
-export default function TextExpander({ children }: TextExpanderProps) {
-  const [isExpanded, setIsExpanded] = useState<boolean>(false);
+const WORD_LIMIT = 40;
 
-  const displayText = isExpanded
-    ? children
-    : children.split(' ').slice(0, 40).join(' ') + '...';
+function TextExpander({ children }: TextExpanderProps) {
+  const [isExpanded, setIsExpanded] = useState(false);
+  const isLong = children.split(" ").length > WORD_LIMIT;
+  const displayText = isExpanded || !isLong ? children : truncateWords(children, WORD_LIMIT);
 
   return (
     <span>
-      {displayText}{' '}
-      <button
-        type="button"
-        className='text-primary-700 border-b border-primary-700 leading-3 pb-1 cursor-pointer'
-        onClick={() => setIsExpanded(!isExpanded)}
-      >
-        {isExpanded ? 'Show less' : 'Show more'}
-      </button>
+      {displayText}{" "}
+      {isLong && (
+        <button
+          type="button"
+          aria-expanded={isExpanded}
+          className="ml-1 border-b border-current pb-0.5 text-[10.5px] font-semibold uppercase tracking-[0.2em] text-gold transition-opacity hover:opacity-80"
+          onClick={() => setIsExpanded((value) => !value)}
+        >
+          {isExpanded ? "Show less" : "Show more"}
+        </button>
+      )}
     </span>
   );
 }
+
+export default TextExpander;

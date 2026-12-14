@@ -1,77 +1,79 @@
-import TextExpander from "@/app/_components/text-expander";
-import { getCabin, getCabins } from "@/app/_lib/data-service";
-import { SlashIcon, MapPinIcon, UsersIcon } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
-
-interface CabinPageProps {
-    params: Promise<{ cabinId: string }>
-}
+import Link from "next/link";
+import CabinFact from "@/app/_components/cabin-fact";
+import CabinNumber from "@/app/_components/cabin-number";
+import CabinPrice from "@/app/_components/cabin-price";
+import PageHeader from "@/app/_components/page-header";
+import SectionHeading from "@/app/_components/section-heading";
+import TextExpander from "@/app/_components/text-expander";
+import { Button } from "@/app/_components/ui/button";
+import { getCabin, getCabins } from "@/app/_lib/data-service";
+import { LABEL_CLASS } from "@/app/_lib/constants";
 
 export async function generateMetadata({ params }: CabinPageProps): Promise<Metadata> {
-    const { cabinId } = await params;
-    const { name } = await getCabin(Number(cabinId));
-    return { title: `Cabin ${name}` }
+  const { cabinId } = await params;
+  const { name } = await getCabin(Number(cabinId));
+  return { title: `Cabin ${name}` };
 }
 
 export async function generateStaticParams(): Promise<{ cabinId: string }[]> {
-    const cabins = await getCabins();
-    const ids = cabins.map((cabin) => ({ cabinId: String(cabin.id) }))
-    return ids;
+  const cabins = await getCabins();
+  return cabins.map((cabin) => ({ cabinId: String(cabin.id) }));
 }
 
 export default async function Page({ params }: CabinPageProps) {
-    const { cabinId } = await params;
-    const cabin = await getCabin(Number(cabinId));
+  const { cabinId } = await params;
+  const { name, maxCapacity, regularPrice, discount, image, description } = await getCabin(Number(cabinId));
 
-    const { id, name, maxCapacity, regularPrice, discount, image, description } = cabin;
+  return (
+    <>
+      <PageHeader
+        eyebrow="Cabin"
+        title={<CabinNumber name={name} />}
+        actions={
+          <Button asChild variant="ghost" className="text-muted-foreground hover:text-foreground">
+            <Link href="/cabins">&larr; All cabins</Link>
+          </Button>
+        }
+      />
 
-    return (
-        <div className="max-w-6xl mx-auto mt-8">
-            <div className="grid grid-cols-[3fr_4fr] gap-20 border border-primary-800 py-3 px-10 mb-24">
-                <div className="relative scale-[1.15] -translate-x-3">
-                    <Image fill className="object-cover" src={image} alt={`Cabin ${name}`} />
-                </div>
-
-                <div>
-                    <h3 className="text-accent-100 font-black text-7xl mb-5 -translate-x-63.5 bg-primary-950 p-6 pb-1 w-[150%]">
-                        Cabin {name}
-                    </h3>
-
-                    <p className="text-lg text-primary-300 mb-10">
-                        <TextExpander>{description}</TextExpander>
-                    </p>
-
-                    <ul className="flex flex-col gap-4 mb-7">
-                        <li className="flex gap-3 items-center">
-                            <UsersIcon className="h-5 w-5 text-primary-600" />
-                            <span className="text-lg">
-                                For up to <span className="font-bold">{maxCapacity}</span>{" "}
-                                guests
-                            </span>
-                        </li>
-                        <li className="flex gap-3 items-center">
-                            <MapPinIcon className="h-5 w-5 text-primary-600" />
-                            <span className="text-lg">
-                                Located in the heart of the{" "}
-                                <span className="font-bold">Dolomites</span> (Italy)
-                            </span>
-                        </li>
-                        <li className="flex gap-3 items-center">
-                            <SlashIcon className="h-5 w-5 text-primary-600" />
-                            <span className="text-lg">
-                                Privacy <span className="font-bold">100%</span> guaranteed
-                            </span>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-
-            <div>
-                <h2 className="text-5xl font-semibold text-center">
-                    Reserve today. Pay on arrival.
-                </h2>
-            </div>
+      <div className="grid grid-cols-1 gap-8 lg:grid-cols-[3fr_2fr]">
+        <div className="relative aspect-4/3 border border-border">
+          <Image
+            fill
+            preload
+            src={image}
+            alt={`Cabin ${name}`}
+            sizes="(min-width: 1280px) 760px, (min-width: 1024px) 60vw, 100vw"
+            className="object-cover"
+          />
         </div>
-    );
+
+        <aside className="flex flex-col self-start border border-border bg-card">
+          <div className="space-y-3 border-b border-border p-6">
+            <p className={LABEL_CLASS}>Per night</p>
+            <CabinPrice regularPrice={regularPrice} discount={discount} className="text-2xl" />
+          </div>
+          <dl className="grid grid-cols-2 divide-x divide-border">
+            <CabinFact label="Sleeps">Up to {maxCapacity} guests</CabinFact>
+            <CabinFact label="Discount">{discount > 0 ? `$${discount} off` : "None"}</CabinFact>
+          </dl>
+        </aside>
+      </div>
+
+      {description && (
+        <section className="mt-16 max-w-3xl">
+          <SectionHeading eyebrow="The cabin" title="A closer look" />
+          <p className="text-[15px] leading-relaxed text-muted-foreground">
+            <TextExpander>{description}</TextExpander>
+          </p>
+        </section>
+      )}
+
+      <section className="mt-16 border-t border-border pt-12 text-center">
+        <SectionHeading eyebrow="Reservations" title="Reserve today. Pay on arrival." />
+      </section>
+    </>
+  );
 }

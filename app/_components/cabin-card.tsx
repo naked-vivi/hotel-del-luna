@@ -1,64 +1,45 @@
-import { UsersIcon } from "lucide-react"
-import type { Cabin } from "@/app/_lib/types";
 import Image from "next/image";
+import Link from "next/link";
+import { cn } from "cn";
+import CabinNumber from "@/app/_components/cabin-number";
+import CabinPrice from "@/app/_components/cabin-price";
+import { ArrowRightIcon, UsersIcon } from "@/app/_components/icons/icons";
+import { Button } from "@/app/_components/ui/button";
+import { CARD_IMAGE_SIZES, TAG_CLASS } from "@/app/_lib/constants";
 
-interface CabinCardProps {
-  cabin: Cabin;
-}
-
-function CabinCard({ cabin }: CabinCardProps) {
+function CabinCard({ cabin, eager = false }: CabinCardProps) {
   const { id, name, maxCapacity, regularPrice, discount, image } = cabin;
 
   return (
-    <div className="flex border-primary-800 border">
-      <div className="flex-1 relative">
-        <Image
-          fill
-          src={image}
-          alt={`Cabin ${name}`}
-          className="object-cover border-r border-primary-800"
-        />
+    <article className="flex flex-col border border-border bg-card">
+      <div className="relative aspect-4/3 border-b border-border">
+        <Image fill src={image} alt={`Cabin ${name}`} sizes={CARD_IMAGE_SIZES} loading={eager ? "eager" : "lazy"} className="object-cover" />
+        {discount > 0 && (
+          <span className={cn(TAG_CLASS, "absolute top-3 left-3 bg-primary-975/80 text-accent-300")}>${discount} off</span>
+        )}
       </div>
-      <div className="grow">
-        <div className="pt-5 pb-4 px-7 bg-primary-950">
-          <h3 className="text-accent-500 font-semibold text-2xl mb-3">
-            Cabin {name}
-          </h3>
 
-          <div className="flex gap-3 items-center mb-2">
-            <UsersIcon className="h-5 w-5 text-primary-600" />
-            <p className="text-lg text-primary-200">
-              For up to <span className="font-bold">{maxCapacity}</span> guests
-            </p>
-          </div>
-
-          <p className="flex gap-3 justify-end items-baseline">
-            {discount > 0 ? (
-              <>
-                <span className="text-3xl font-[350]">
-                  ${regularPrice - discount}
-                </span>
-                <span className="line-through font-semibold text-primary-600">
-                  ${regularPrice}
-                </span>
-              </>
-            ) : (
-              <span className="text-3xl font-[350]">${regularPrice}</span>
-            )}
-            <span className="text-primary-200">/ night</span>
-          </p>
+      <div className="flex flex-1 flex-col gap-5 p-5">
+        <div className="flex items-baseline justify-between gap-4">
+          <h2 className="text-3xl text-foreground">
+            <CabinNumber name={name} />
+          </h2>
+          <CabinPrice regularPrice={regularPrice} discount={discount} />
         </div>
 
-        <div className="bg-primary-950 border-t border-t-primary-800 text-right">
-          <a
-            href={`/cabins/${id}`}
-            className="border-l border-primary-800 py-4 px-6 inline-block hover:bg-accent-600 transition-all hover:text-primary-900"
-          >
-            Details & reservation &rarr;
-          </a>
-        </div>
+        <p className="flex items-center gap-2.5 text-sm text-muted-foreground">
+          <UsersIcon className="size-4.5" />
+          Sleeps up to {maxCapacity} guests
+        </p>
+
+        <Button asChild variant="outline" className="mt-auto w-full">
+          <Link href={`/cabins/${id}`}>
+            View cabin
+            <ArrowRightIcon />
+          </Link>
+        </Button>
       </div>
-    </div>
+    </article>
   );
 }
 
