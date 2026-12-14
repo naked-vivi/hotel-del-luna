@@ -19,7 +19,7 @@ function Hero() {
         placeholder="blur"
         sizes="100vw"
         className={cn(HERO_IMAGE_CLASS, "dark:hidden")}
-        alt="A timber and glass lodge on a rocky shore above a still lake in morning sunlight"
+        alt="A timber and glass lodge on snowy rocks above a misty lake at sunrise"
       />
       <Image
         src={heroNight}
@@ -28,7 +28,7 @@ function Hero() {
         placeholder="blur"
         sizes="100vw"
         className={cn(HERO_IMAGE_CLASS, "hidden dark:block")}
-        alt="A timber and glass lodge glowing on a rocky shore above a still lake under the moon"
+        alt="The same timber and glass lodge on snowy rocks above the lake at night, under the moon"
       />
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-linear-to-b from-background/55 via-transparent to-background/80" />
 
