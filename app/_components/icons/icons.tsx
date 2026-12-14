@@ -102,6 +102,34 @@ export function PanelLeftIcon(props: IconProps) {
   );
 }
 
+export function SearchIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <circle cx="10.5" cy="10.5" r="6.25" />
+      <path d="M15.25 15.25L20.5 20.5" />
+    </Icon>
+  );
+}
+
+export function CalendarIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <rect x="3.5" y="5.5" width="17" height="15" />
+      <path d="M3.5 10H20.5M8 3V7.5M16 3V7.5" />
+      <rect x="13.5" y="13.5" width="3" height="3" fill={ICON_ACCENT} stroke="none" />
+    </Icon>
+  );
+}
+
+export function BedIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M3 5.5V19.5M3 15H21V19.5M21 15V12.5C21 11.4 20.1 10.5 19 10.5H10.5V15" />
+      <path d="M5.25 11.5H8.25V14H5.25Z" fill={ICON_ACCENT} stroke={ICON_ACCENT} strokeWidth={1} />
+    </Icon>
+  );
+}
+
 export function UsersIcon(props: IconProps) {
   return (
     <Icon {...props}>

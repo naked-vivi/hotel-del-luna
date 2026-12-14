@@ -47,6 +47,84 @@ type PageHeaderProps = {
 type SectionHeadingProps = {
   eyebrow: string;
   title: ReactNode;
+  description?: ReactNode;
+  className?: string;
+};
+
+type ShowcasePlace = {
+  title: string;
+  description: string;
+  image: string;
+  alt: string;
+};
+
+type ShowcaseItemProps = {
+  place: ShowcasePlace;
+  className?: string;
+  imageClassName?: string;
+};
+
+type AfterDarkMoment = {
+  title: string;
+  description: string;
+  image: string;
+  alt: string;
+};
+
+type AfterDarkTabProps = {
+  moment: AfterDarkMoment;
+  isActive: boolean;
+  onSelect: () => void;
+  onFinish: () => void;
+};
+
+type FeaturedCabin = {
+  name: string;
+  description: string;
+  image: string;
+  maxCapacity: number;
+  bedType: string;
+  size: number;
+  regularPrice: number;
+  discount: number;
+};
+
+type FeaturedCabinCardProps = {
+  cabin: FeaturedCabin;
+};
+
+type HouseStat = {
+  label: string;
+  value: string;
+  note: string;
+};
+
+type StatCardProps = ClassNameProps & {
+  stat: HouseStat;
+};
+
+type GuestNote = {
+  quote: string;
+  name: string;
+  city: string;
+};
+
+type CarouselButtonProps = {
+  direction: "previous" | "next";
+  label: string;
+  onClick: () => void;
+};
+
+type BookingFieldProps = {
+  label: string;
+  htmlFor: string;
+  icon: IconComponent;
+  children: ReactNode;
+};
+
+type FooterColumnProps = {
+  title: string;
+  children: ReactNode;
 };
 
 type EmptyStateProps = {
