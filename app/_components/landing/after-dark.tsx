@@ -33,7 +33,7 @@ function AfterDark() {
           )}
         />
       ))}
-      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-primary-975/70" />
+      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-primary-975/55" />
 
       <div className={cn(SECTION_CONTAINER_CLASS, "flex flex-1 flex-col items-center justify-center py-24 text-center")}>
         <p className={EYEBROW_CLASS}>Evenings at the house</p>
