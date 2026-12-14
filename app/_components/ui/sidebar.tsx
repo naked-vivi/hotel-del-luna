@@ -3,7 +3,7 @@
 import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "cn"
-import { PanelLeftIcon } from "lucide-react"
+import { PanelLeftIcon } from "@/app/_components/icons/icons"
 import { Slot } from "radix-ui"
 
 import { useIsMobile } from "@/app/_hooks/use-mobile"
