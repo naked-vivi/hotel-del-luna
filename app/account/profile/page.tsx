@@ -1,77 +1,54 @@
-import SelectCountry from "@/app/_components/select-country";
 import Image from "next/image";
+import Field from "@/app/_components/field";
+import PageHeader from "@/app/_components/page-header";
+import SelectCountry from "@/app/_components/select-country";
+import { Button } from "@/app/_components/ui/button";
+import { Input } from "@/app/_components/ui/input";
+import { FIELD_CLASS, LABEL_CLASS } from "@/app/_lib/constants";
 
 export const metadata = {
-  title: "Update Profile"
-}
+  title: "Guest profile",
+};
 
 export default function Page() {
-  // CHANGE
   const countryFlag = "https://flagcdn.com/w40/pt.png";
   const nationality = "Portugal";
 
   return (
-    <div>
-      <h2 className="font-semibold text-2xl text-accent-400 mb-4">
-        Update your guest profile
-      </h2>
+    <>
+      <PageHeader
+        eyebrow="Guest area"
+        title="Guest profile"
+        description="A few details make check-in faster and smoother. We will see you soon."
+      />
 
-      <p className="text-lg mb-8 text-primary-200">
-        Providing the following information will make your check-in process
-        faster and smoother. See you soon!
-      </p>
+      <form className="flex max-w-3xl flex-col gap-6 border border-border bg-card p-6 sm:p-8">
+        <Field label="Full name" htmlFor="fullName">
+          <Input id="fullName" name="fullName" disabled />
+        </Field>
 
-      <form className="bg-primary-900 py-8 px-12 text-lg flex gap-6 flex-col">
-        <div className="space-y-2">
-          <label>Full name</label>
-          <input
-            disabled
-            className="px-5 py-3 bg-primary-200 text-primary-800 w-full shadow-sm rounded-sm disabled:cursor-not-allowed disabled:bg-gray-600 disabled:text-gray-400"
-          />
-        </div>
+        <Field label="Email address" htmlFor="email">
+          <Input id="email" name="email" type="email" disabled />
+        </Field>
 
-        <div className="space-y-2">
-          <label>Email address</label>
-          <input
-            disabled
-            className="px-5 py-3 bg-primary-200 text-primary-800 w-full shadow-sm rounded-sm disabled:cursor-not-allowed disabled:bg-gray-600 disabled:text-gray-400"
-          />
-        </div>
-
-        <div className="space-y-2">
+        <div className="space-y-2.5">
           <div className="flex items-center justify-between">
-            <label htmlFor="nationality">Where are you from?</label>
-            <Image
-              src={countryFlag}
-              width={40}
-              height={27}
-              alt={`${nationality} flag`}
-              className="h-5 w-auto rounded-sm"
-            />
+            <label htmlFor="nationality" className={LABEL_CLASS}>
+              Where are you from?
+            </label>
+            <Image src={countryFlag} width={40} height={27} alt={`${nationality} flag`} className="h-5 w-auto" />
           </div>
-
-          <SelectCountry
-            name="nationality"
-            id="nationality"
-            className="px-5 py-3 bg-primary-200 text-primary-800 w-full shadow-sm rounded-sm"
-            defaultCountry={nationality}
-          />
+          <SelectCountry name="nationality" id="nationality" className={FIELD_CLASS} defaultCountry={nationality} />
         </div>
 
-        <div className="space-y-2">
-          <label htmlFor="nationalID">National ID number</label>
-          <input
-            name="nationalID"
-            className="px-5 py-3 bg-primary-200 text-primary-800 w-full shadow-sm rounded-sm"
-          />
-        </div>
+        <Field label="National ID number" htmlFor="nationalID">
+          <Input id="nationalID" name="nationalID" />
+        </Field>
 
-        <div className="flex justify-end items-center gap-6">
-          <button className="bg-accent-500 px-8 py-4 text-primary-800 font-semibold hover:bg-accent-600 transition-all disabled:cursor-not-allowed disabled:bg-gray-500 disabled:text-gray-300">
-            Update profile
-          </button>
+        <div className="flex justify-end border-t border-border pt-6">
+          <Button type="submit">Update profile</Button>
         </div>
       </form>
-    </div>
+    </>
   );
 }

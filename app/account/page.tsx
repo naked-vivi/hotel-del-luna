@@ -1,16 +1,15 @@
+import PageHeader from "@/app/_components/page-header";
+
 export const metadata = {
-    title: "Guest area"
+  title: "Guest area",
+};
+
+export default function Page() {
+  return (
+    <PageHeader
+      eyebrow="Guest area"
+      title="Welcome, Vivian"
+      description="Your reservations and guest details, kept in one quiet place."
+    />
+  );
 }
-
-function page() {
-    return (
-        <div className="">
-            <h2 className="font-semibold text-2xl text-accent-400 mb-7">
-                Welcome Vivian
-            </h2>
-        </div>
-
-    )
-}
-
-export default page
