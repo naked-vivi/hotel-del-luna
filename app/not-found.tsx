@@ -1,19 +1,18 @@
-import Link from "next/link";
+import NotFoundView from "@/app/_components/not-found-view";
+
+export const metadata = {
+  title: "Page not found",
+};
 
 function NotFound() {
-    return (
-        <main className='text-center space-y-6 mt-4'>
-            <h1 className='text-3xl font-semibold'>
-                This page could not be found :(
-            </h1>
-            <Link
-                href='/'
-                className='inline-block bg-accent-500 text-primary-800 px-6 py-3 text-lg'
-            >
-                Go back home
-            </Link>
-        </main>
-    );
+  return (
+    <NotFoundView
+      title="This room does not exist"
+      message="The page you are looking for could not be found. It may have moved, or the link may be mistyped."
+      href="/"
+      label="Back to the lobby"
+    />
+  );
 }
 
 export default NotFound;

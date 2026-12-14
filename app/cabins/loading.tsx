@@ -1,13 +1,7 @@
-import Spinner from "../_components/spinner"
-
+import PageLoader from "@/app/_components/page-loader";
 
 function Loading() {
-    return (
-        <div className="grid items-center justify-center">
-            <p className="text-2xl text-primary-200">Loading cabin data...</p>
-            <Spinner />
-        </div>
-    )
+  return <PageLoader message="Lighting the cabins" />;
 }
 
-export default Loading
+export default Loading;

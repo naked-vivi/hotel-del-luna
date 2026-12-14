@@ -1,9 +1,7 @@
-import Spinner from "./_components/spinner"
+import PageLoader from "@/app/_components/page-loader";
 
 function Loading() {
-    return (
-        <Spinner />
-    )
+  return <PageLoader />;
 }
 
-export default Loading
+export default Loading;

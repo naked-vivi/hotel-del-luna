@@ -1,19 +1,14 @@
-import Link from "next/link";
+import NotFoundView from "@/app/_components/not-found-view";
 
 function NotFound() {
-    return (
-        <main className='text-center space-y-6 mt-4'>
-            <h1 className='text-3xl font-semibold'>
-                This cabin could not be found :(
-            </h1>
-            <Link
-                href='/cabins'
-                className='inline-block bg-accent-500 text-primary-800 px-6 py-3 text-lg'
-            >
-                Back to All Cabins
-            </Link>
-        </main>
-    );
+  return (
+    <NotFoundView
+      title="This cabin does not exist"
+      message="We could not find that cabin. It may have been taken off the list, or the number may be mistyped."
+      href="/cabins"
+      label="All cabins"
+    />
+  );
 }
 
 export default NotFound;
