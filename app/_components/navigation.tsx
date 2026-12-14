@@ -1,30 +1,18 @@
-import Link from 'next/link'
+import NavLink from "@/app/_components/nav-link";
+import { MAIN_NAV } from "@/app/_lib/constants";
 
 function Navigation() {
-    return (
-        <nav aria-label="Main navigation" className="z-10 text-base sm:text-lg lg:text-xl">
-            <ul className="flex flex-wrap justify-center gap-x-6 gap-y-1 lg:gap-x-16 items-center">
-                <li>
-                    <Link href="/cabins" className="inline-flex min-h-11 items-center hover:text-accent-400 transition-colors">
-                        Cabins
-                    </Link>
-                </li>
-                <li>
-                    <Link href="/about" className="inline-flex min-h-11 items-center hover:text-accent-400 transition-colors">
-                        About
-                    </Link>
-                </li>
-                <li>
-                    <Link
-                        href="/account"
-                        className="inline-flex min-h-11 items-center whitespace-nowrap hover:text-accent-400 transition-colors"
-                    >
-                        Guest area
-                    </Link>
-                </li>
-            </ul>
-        </nav>
-    )
+  return (
+    <nav aria-label="Main navigation" className="no-scrollbar min-w-0 overflow-x-auto">
+      <ul className="flex items-center gap-x-6 sm:gap-x-10">
+        {MAIN_NAV.map((item) => (
+          <li key={item.href}>
+            <NavLink {...item} />
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
 }
 
-export default Navigation
+export default Navigation;
