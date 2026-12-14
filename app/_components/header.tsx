@@ -1,4 +1,5 @@
 import Link from "next/link";
+import HeaderFrame from "@/app/_components/header-frame";
 import Logo from "@/app/_components/logo";
 import ModeToggle from "@/app/_components/mode-toggle";
 import Navigation from "@/app/_components/navigation";
@@ -6,7 +7,7 @@ import { APP_NAME } from "@/app/_lib/constants";
 
 function Header() {
   return (
-    <header className="relative z-10 border-b border-border px-4 sm:px-8">
+    <HeaderFrame>
       <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-8 gap-y-2 py-4 sm:py-5">
         <Link href="/" aria-label={`${APP_NAME}, home`} className="shrink-0">
           <Logo size="sm" className="sm:hidden" />
@@ -20,7 +21,7 @@ function Header() {
           <ModeToggle />
         </div>
       </div>
-    </header>
+    </HeaderFrame>
   );
 }
 

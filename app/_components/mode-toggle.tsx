@@ -26,8 +26,8 @@ function ModeToggle() {
       aria-label="Switch between day and night"
       title="Switch between day and night"
     >
-      <SunIcon className="size-4 opacity-100 transition-opacity dark:opacity-0" />
-      <MoonIcon className="absolute size-4 opacity-0 transition-opacity dark:opacity-100" />
+      <SunIcon className="size-4 opacity-100 transition-opacity in-[html.dark]:opacity-0" />
+      <MoonIcon className="absolute size-4 opacity-0 transition-opacity in-[html.dark]:opacity-100" />
     </Button>
   );
 }
