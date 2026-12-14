@@ -49,30 +49,30 @@ export const SHOWCASE_PLACES: ShowcasePlace[] = [
   },
   {
     title: "The reading room",
-    description: "A deep chair, a brass lamp and a window on the forest. Borrow any book and take it back to your cabin.",
+    description: "A deep chair by the fire, a brass lamp and a window on the falling snow. Borrow any book and take it back to your cabin.",
     image: "/images/grounds-reading-room.jpg",
-    alt: "A cream armchair and brass floor lamp beside tall windows onto the pines and the lake",
+    alt: "A velvet armchair by a stone fireplace in a library, with snow falling past the window",
   },
 ];
 
 export const AFTER_DARK_MOMENTS: AfterDarkMoment[] = [
   {
-    title: "Lantern suppers",
-    description: "Dinner is served at one long table by the lake, under string lights, from eight until the candles burn low.",
+    title: "Candlelit suppers",
+    description: "Dinner is served in the glass pavilion by the frozen lake, by candlelight, from eight until late.",
     image: "/images/after-dark-supper.jpg",
-    alt: "A candlelit dinner table under string lights beside the lake",
+    alt: "A candlelit banquet table in a glass pavilion, with snow falling outside",
   },
   {
     title: "The lake sauna",
-    description: "A wood-fired sauna at the end of the jetty, warm from dusk. The lake is there when you need it.",
+    description: "A glass sauna pavilion on the snowy shore, warm from dusk. Step out into the snow when you are ready.",
     image: "/images/after-dark-sauna.jpg",
-    alt: "A small wooden sauna glowing on a jetty by a calm lake in the snow",
+    alt: "A glass and timber sauna pavilion glowing on a snowy lakeshore under the moon",
   },
   {
     title: "Moonlit walks",
-    description: "A lantern path along the shore, lit from dusk. Ask the desk for a flask of tea for the way.",
+    description: "A lantern-lit promenade through fresh snow, from the lodge to the lake. Ask the desk for a flask of tea.",
     image: "/images/after-dark-walk.jpg",
-    alt: "A lantern-lit boardwalk along the lake shore at blue hour",
+    alt: "A snowy promenade lined with brass lanterns leading to a glowing lodge",
   },
 ];
 
@@ -137,7 +137,7 @@ export const HOUSE_STATS: HouseStat[] = [
 
 export const HOUSE_IMAGES = [
   { image: "/images/house-bedroom.jpg", alt: "A cabin bedroom with ivory linen and a window on the moon over the lake" },
-  { image: "/images/front-desk.jpg", alt: "The front desk at night with a brass bell and a rack of numbered room keys" },
+  { image: "/images/front-desk.jpg", alt: "The grand reception hall with a brass Hotel del Luna sign and a wall of room keys" },
 ];
 
 export const GUEST_NOTES: GuestNote[] = [
@@ -167,8 +167,8 @@ export const CLOSING_COPY = {
   eyebrow: "Reservations",
   title: "Stay the night",
   description: "The front desk is open from dusk till dawn. Choose a cabin and we will hold it for you.",
-  image: "/images/reservation-night.jpg",
-  alt: "A lit wooden cabin beside a still lake at night, under the moon",
+  image: "/images/reservation.jpg",
+  alt: "A grand timber lodge glowing beside a frozen lake under the moon",
 };
 
 export const FOOTER_VISIT_NOTES = ["Check-in from 15:00", "Check-out by 11:00", "The front desk is open all night"];
