@@ -1,7 +1,7 @@
 export const HERO_COPY = {
   titleLines: ["Where the night", "comes to rest"],
   description:
-    "Hotel del Luna opens its doors at dusk. Quiet rooms above the lake, a pool that stays warm all night, and a front desk that stays awake until morning.",
+    "Wooden cabins among the pines, kept warm from dusk till dawn. A still lake that holds the moon, and a front desk that stays awake until morning.",
 };
 
 export const HEADER_SEARCH_FIELDS: HeaderSearchField[] = [
@@ -64,15 +64,15 @@ export const AFTER_DARK_MOMENTS: AfterDarkMoment[] = [
   },
   {
     title: "Candlelit dinners",
-    description: "Dinner is served from eight by candlelight, with the mountains in every window.",
+    description: "Dinner is served from eight at one long table, by candlelight, with the lake in every window.",
     image: "/images/after-dark-dining.jpg",
-    alt: "A candlelit dining room with tall windows onto moonlit snowy mountains",
+    alt: "A candlelit oak table in a glass-walled wooden dining room by the icy lake",
   },
   {
     title: "The moon bar",
-    description: "A quiet bar that stays open until the last guest goes to bed. Ask for the house tea, or something stronger.",
+    description: "A small oak bar by the window, open until the last guest goes to bed. Ask for the house tea, or something stronger.",
     image: "/images/after-dark-bar.jpg",
-    alt: "A backlit stone bar with velvet stools and a full moon over the mountains",
+    alt: "A warm oak bar with leather stools and a window onto the pines and the lake at dusk",
   },
 ];
 
@@ -136,8 +136,8 @@ export const HOUSE_STATS: HouseStat[] = [
 ];
 
 export const HOUSE_IMAGES = [
-  { image: "/images/house-bedroom.jpg", alt: "A calm bedroom with a large window onto a misty lake and snowy pines" },
-  { image: "/images/front-desk.jpg", alt: "The reception: a dark marble desk before a backlit stone wall with brass Hotel del Luna letters" },
+  { image: "/images/house-bedroom.jpg", alt: "A cosy wooden cabin bedroom with a lamp and a window onto snowy pines and the lake" },
+  { image: "/images/front-desk.jpg", alt: "The reception: a dark marble desk before a backlit wall with the Hotel del Luna sign" },
 ];
 
 export const GUEST_NOTES: GuestNote[] = [
@@ -168,7 +168,7 @@ export const CLOSING_COPY = {
   title: "Stay the night",
   description: "The front desk is open from dusk till dawn. Choose a cabin and we will hold it for you.",
   image: "/images/reservation.jpg",
-  alt: "A five-star hotel glowing above an infinity pool, with snowy mountains under the moon",
+  alt: "A wooden cabin glowing by a still lake under the moon, with pines and mountains",
 };
 
 export const FOOTER_VISIT_NOTES = ["Check-in from 15:00", "Check-out by 11:00", "The front desk is open all night"];
