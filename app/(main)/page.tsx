@@ -8,7 +8,7 @@ import PendingSectionScroll from "@/app/_components/landing/pending-section-scro
 import HouseNumbers from "@/app/_components/landing/house-numbers";
 import Showcase from "@/app/_components/landing/showcase";
 
-export const revalidate = 300;
+export const dynamic = "force-dynamic";
 
 export const metadata = {
   alternates: { canonical: "/" },

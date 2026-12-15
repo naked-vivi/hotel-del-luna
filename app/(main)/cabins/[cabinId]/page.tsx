@@ -10,11 +10,11 @@ import CabinOverview from "@/app/_components/cabin/cabin-overview";
 import CabinReviews from "@/app/_components/cabin/cabin-reviews";
 import ImageCarousel from "@/app/_components/image-carousel";
 import SaveCabinButton from "@/app/_components/saved/save-cabin-button";
-import { getCabin, getCabins, getSettings } from "@/app/_lib/data-service";
+import { getCabin, getSettings } from "@/app/_lib/data-service";
 import { APP_NAME, EYEBROW_CLASS, LABEL_CLASS, PAGE_CONTAINER_CLASS, TAG_CLASS } from "@/app/_lib/constants";
 import { cabinImages, cabinMetaDescription, formatCurrency } from "@/app/_lib/helpers";
 
-export const revalidate = 300;
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }: CabinPageProps): Promise<Metadata> {
   const { cabinId } = await params;
@@ -33,11 +33,6 @@ export async function generateMetadata({ params }: CabinPageProps): Promise<Meta
     openGraph: { type: "website", siteName: APP_NAME, title: shareTitle, description, images, url: `/cabins/${cabin.id}` },
     twitter: { card: "summary_large_image", title: shareTitle, description, images },
   };
-}
-
-export async function generateStaticParams(): Promise<{ cabinId: string }[]> {
-  const cabins = await getCabins();
-  return cabins.map((cabin) => ({ cabinId: String(cabin.id) }));
 }
 
 export default async function Page({ params }: CabinPageProps) {

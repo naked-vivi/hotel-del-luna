@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { getCabins } from "@/app/_lib/data-service";
 import { PUBLIC_ROUTES, SITE_URL } from "@/app/_lib/constants";
 
-export const revalidate = 86400;
+export const dynamic = "force-dynamic";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const cabins = await getCabins().catch(() => []);
