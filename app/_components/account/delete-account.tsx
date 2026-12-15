@@ -22,8 +22,8 @@ function DeleteAccount() {
   }
 
   return (
-    <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
-      <p className="max-w-[44ch] text-sm leading-relaxed text-muted-foreground">
+    <div className="flex flex-col items-start gap-6">
+      <p className="text-sm leading-relaxed text-muted-foreground">
         Your sign-in, saved cabins and details go for good. Past stays stay in the hotel ledger, without your account.
       </p>
       <ConfirmDialog
@@ -35,7 +35,7 @@ function DeleteAccount() {
         tone="destructive"
         onConfirm={handleDelete}
         trigger={
-          <Button variant="destructive" className="self-start sm:self-auto">
+          <Button variant="destructive">
             Close my account
           </Button>
         }

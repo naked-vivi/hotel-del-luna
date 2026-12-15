@@ -25,7 +25,9 @@ export default async function Page() {
         description="A few details make check-in faster. We keep them only for your stays at the house."
       />
       <div className="space-y-8">
-        <ProfileForm guest={guest} name={user.name} email={user.email} />
+        <SettingsSection title="Your details" description="What the front desk needs to check you in.">
+          <ProfileForm guest={guest} name={user.name} email={user.email} />
+        </SettingsSection>
 
         <SettingsSection
           title="Password"

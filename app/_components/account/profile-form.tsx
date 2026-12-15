@@ -21,7 +21,7 @@ function ProfileForm({ guest, name, email }: ProfileFormProps) {
   }, [state]);
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="flex max-w-3xl flex-col gap-7 border border-border bg-card p-6 sm:p-8">
+    <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-7">
       {state.error && <FormMessage>{state.error}</FormMessage>}
 
       <div className="grid gap-7 sm:grid-cols-2">
@@ -50,7 +50,7 @@ function ProfileForm({ guest, name, email }: ProfileFormProps) {
         <p className="text-xs text-muted-foreground">We only use it to check you in faster at the front desk.</p>
       </Field>
 
-      <div className="flex justify-end border-t border-border pt-6">
+      <div className="flex justify-end">
         <SubmitButton isPending={isPending} pendingLabel="Saving your profile">
           Save profile
         </SubmitButton>
