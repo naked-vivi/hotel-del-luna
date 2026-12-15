@@ -146,8 +146,8 @@ docs/screenshots/      Screenshots for this README
 ## Getting started
 
 ```bash
-git clone git@github.com:naked-vivi/the-wild-oasis-website.git
-cd the-wild-oasis-website
+git clone git@github.com:naked-vivi/hotel-del-luna.git
+cd hotel-del-luna
 npm install
 cp .env.example .env.local
 npm run dev
