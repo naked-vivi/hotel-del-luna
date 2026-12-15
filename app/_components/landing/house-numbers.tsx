@@ -3,14 +3,14 @@ import { cn } from "cn";
 import SectionHeading from "@/app/_components/section-heading";
 import StatCard from "@/app/_components/landing/stat-card";
 import { HOUSE_IMAGES, HOUSE_STATS } from "@/app/_data/landing";
-import { SECTION_CONTAINER_CLASS, TILE_IMAGE_CLASS, TILE_IMAGE_SIZES } from "@/app/_lib/constants";
+import { LANDING_SECTION_IDS, SECTION_ANCHOR_CLASS, SECTION_CONTAINER_CLASS, TILE_IMAGE_CLASS, TILE_IMAGE_SIZES } from "@/app/_lib/constants";
 
 function HouseNumbers() {
   const [cabins, rating, returning] = HOUSE_STATS;
   const [firstImage, secondImage] = HOUSE_IMAGES;
 
   return (
-    <section aria-label="The house in numbers" className={cn(SECTION_CONTAINER_CLASS, "py-24 sm:py-32")}>
+    <section id={LANDING_SECTION_IDS.house} aria-label="The house in numbers" className={cn(SECTION_CONTAINER_CLASS, SECTION_ANCHOR_CLASS, "py-24 sm:py-32")}>
       <SectionHeading
         eyebrow="The house"
         title="A small hotel, kept small on purpose"

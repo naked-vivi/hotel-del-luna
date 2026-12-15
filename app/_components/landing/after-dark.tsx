@@ -5,7 +5,7 @@ import Image from "next/image";
 import { cn } from "cn";
 import AfterDarkTab from "@/app/_components/landing/after-dark-tab";
 import { AFTER_DARK_MOMENTS } from "@/app/_data/landing";
-import { EYEBROW_CLASS, SECTION_CONTAINER_CLASS } from "@/app/_lib/constants";
+import { EYEBROW_CLASS, LANDING_SECTION_IDS, SECTION_ANCHOR_CLASS, SECTION_CONTAINER_CLASS } from "@/app/_lib/constants";
 
 function AfterDark() {
   const [active, setActive] = useState(0);
@@ -17,8 +17,9 @@ function AfterDark() {
 
   return (
     <section
+      id={LANDING_SECTION_IDS.afterDark}
       aria-labelledby="after-dark-title"
-      className="dark relative isolate flex min-h-[85svh] flex-col overflow-hidden bg-background text-foreground"
+      className={cn(SECTION_ANCHOR_CLASS, "dark relative isolate flex min-h-[56.25vw] flex-col overflow-hidden bg-background text-foreground")}
     >
       {AFTER_DARK_MOMENTS.map((item, index) => (
         <Image

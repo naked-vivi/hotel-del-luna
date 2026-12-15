@@ -2,13 +2,13 @@ import { cn } from "cn";
 import SectionHeading from "@/app/_components/section-heading";
 import ShowcaseItem from "@/app/_components/landing/showcase-item";
 import { SHOWCASE_PLACES } from "@/app/_data/landing";
-import { SECTION_CONTAINER_CLASS } from "@/app/_lib/constants";
+import { LANDING_SECTION_IDS, SECTION_ANCHOR_CLASS, SECTION_CONTAINER_CLASS } from "@/app/_lib/constants";
 
 function Showcase() {
   const [lakeDeck, firePit, lounge] = SHOWCASE_PLACES;
 
   return (
-    <section aria-label="The grounds" className={cn(SECTION_CONTAINER_CLASS, "py-24 sm:py-32")}>
+    <section id={LANDING_SECTION_IDS.grounds} aria-label="The grounds" className={cn(SECTION_CONTAINER_CLASS, SECTION_ANCHOR_CLASS, "py-24 sm:py-32")}>
       <SectionHeading
         eyebrow="The grounds"
         title="More than a bed for the night"

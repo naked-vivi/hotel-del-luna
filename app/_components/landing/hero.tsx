@@ -1,9 +1,8 @@
 import Image from "next/image";
 import { cn } from "cn";
-import heroDay from "@/public/images/hero-day.jpg";
-import heroNight from "@/public/images/hero-night.jpg";
+import heroDay from "@/public/images/hero-light.jpg";
+import heroNight from "@/public/images/hero-dark.jpg";
 import BookingBar from "@/app/_components/landing/booking-bar";
-import HeroSky from "@/app/_components/landing/hero-sky";
 import { HERO_COPY } from "@/app/_data/landing";
 import { HERO_IMAGE_CLASS, SECTION_CONTAINER_CLASS } from "@/app/_lib/constants";
 
@@ -11,7 +10,7 @@ function Hero() {
   return (
     <section
       aria-labelledby="hero-title"
-      className="relative isolate -mt-20 flex min-h-svh flex-col overflow-hidden bg-background text-foreground"
+      className="relative isolate -mt-20 flex min-h-[55.21vw] flex-col overflow-hidden bg-background text-foreground"
     >
       <Image
         src={heroDay}
@@ -19,8 +18,9 @@ function Hero() {
         preload
         placeholder="blur"
         sizes="100vw"
+        quality={90}
         className={cn(HERO_IMAGE_CLASS, "dark:hidden")}
-        alt="A wooden cabin with a glass gable on an ice-blue lake below snowy, pine-forested mountains"
+        alt="A glass and timber cabin on a deck over a clear green lake under a rainbow, with snowy mountains behind"
       />
       <Image
         src={heroNight}
@@ -28,11 +28,12 @@ function Hero() {
         preload
         placeholder="blur"
         sizes="100vw"
+        quality={90}
         className={cn(HERO_IMAGE_CLASS, "hidden dark:block")}
-        alt="The same wooden cabin at night, its windows glowing above the dark lake"
+        alt="The same cabin at night under a full moon and the northern lights, its windows and lantern glowing over the lake"
       />
-      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-linear-to-b from-background/60 via-transparent to-background/80 max-sm:via-background/55 dark:from-background/30" />
-      <HeroSky />
+      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-linear-to-b from-background/35 via-transparent to-background/80 max-sm:via-background/55 dark:from-background/30" />
+      <div aria-hidden="true" className="absolute inset-x-0 top-0 -z-10 h-36 bg-linear-to-b from-background/80 to-transparent dark:hidden" />
 
       <div className={cn(SECTION_CONTAINER_CLASS, "flex flex-1 flex-col justify-end gap-10 pt-44 pb-12 sm:pb-16")}>
         <div className="grid gap-8 lg:grid-cols-[auto_1fr] lg:items-end">
