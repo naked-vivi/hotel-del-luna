@@ -8,10 +8,12 @@ import PasswordInput from "@/app/_components/password-input";
 import SubmitButton from "@/app/_components/submit-button";
 import { Input } from "@/app/_components/ui/input";
 import { useAuthRedirect } from "@/app/_hooks/auth/use-auth-redirect";
+import { useFormSubmit } from "@/app/_hooks/shared/use-form-submit";
 import { signInAction } from "@/app/_lib/actions";
 
 function LoginForm({ callbackUrl }: AuthFormProps) {
   const [state, formAction, isPending] = useActionState(signInAction, {});
+  const handleSubmit = useFormSubmit(formAction);
   useAuthRedirect(state.redirectTo);
 
   useEffect(() => {
@@ -19,7 +21,7 @@ function LoginForm({ callbackUrl }: AuthFormProps) {
   }, [state]);
 
   return (
-    <form action={formAction} noValidate className="space-y-6">
+    <form onSubmit={handleSubmit} noValidate className="space-y-6">
       <input type="hidden" name="callbackUrl" value={callbackUrl} />
 
       <Field label="Email address" htmlFor="email" required>

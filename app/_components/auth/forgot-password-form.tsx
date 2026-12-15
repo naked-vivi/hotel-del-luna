@@ -8,11 +8,13 @@ import ResetLinkSent from "@/app/_components/auth/reset-link-sent";
 import Field from "@/app/_components/field";
 import SubmitButton from "@/app/_components/submit-button";
 import { Input } from "@/app/_components/ui/input";
+import { useFormSubmit } from "@/app/_hooks/shared/use-form-submit";
 import { requestPasswordResetAction } from "@/app/_lib/actions";
 import { RESET_SEND_ERROR_TITLE } from "@/app/_lib/constants";
 
 function ForgotPasswordForm({ onRestart }: ForgotPasswordFormProps) {
   const [state, formAction, isPending] = useActionState(requestPasswordResetAction, {});
+  const handleSubmit = useFormSubmit(formAction);
 
   useEffect(() => {
     if (state.error) toast.error(RESET_SEND_ERROR_TITLE, { description: state.error });
@@ -27,7 +29,7 @@ function ForgotPasswordForm({ onRestart }: ForgotPasswordFormProps) {
         title="Forgot your password?"
         description="Enter the email you sign in with and we'll send you a link to choose a new one."
       />
-      <form action={formAction} noValidate className="space-y-6">
+      <form onSubmit={handleSubmit} noValidate className="space-y-6">
         <Field label="Email address" htmlFor="email" required>
           <Input id="email" name="email" type="email" autoComplete="email" defaultValue={state.values?.email} required />
         </Field>

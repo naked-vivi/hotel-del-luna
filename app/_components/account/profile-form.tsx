@@ -8,18 +8,20 @@ import FieldError from "@/app/_components/field-error";
 import FormMessage from "@/app/_components/form-message";
 import SubmitButton from "@/app/_components/submit-button";
 import { Input } from "@/app/_components/ui/input";
+import { useFormSubmit } from "@/app/_hooks/shared/use-form-submit";
 import { updateProfileAction } from "@/app/_lib/actions";
 import { countryCodeFrom } from "@/app/_lib/helpers";
 
 function ProfileForm({ guest, name, email }: ProfileFormProps) {
   const [state, formAction, isPending] = useActionState(updateProfileAction, {});
+  const handleSubmit = useFormSubmit(formAction);
 
   useEffect(() => {
     if (state.notice) toast.success("Profile saved", { description: state.notice });
   }, [state]);
 
   return (
-    <form action={formAction} noValidate className="flex max-w-3xl flex-col gap-7 border border-border bg-card p-6 sm:p-8">
+    <form onSubmit={handleSubmit} noValidate className="flex max-w-3xl flex-col gap-7 border border-border bg-card p-6 sm:p-8">
       {state.error && <FormMessage>{state.error}</FormMessage>}
 
       <div className="grid gap-7 sm:grid-cols-2">

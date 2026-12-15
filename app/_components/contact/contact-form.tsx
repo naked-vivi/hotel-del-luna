@@ -8,11 +8,13 @@ import FieldError from "@/app/_components/field-error";
 import SubmitButton from "@/app/_components/submit-button";
 import { Input } from "@/app/_components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/app/_components/ui/select";
+import { useFormSubmit } from "@/app/_hooks/shared/use-form-submit";
 import { sendMessageAction } from "@/app/_lib/actions";
 import { CONTACT_BODY_MAX, CONTACT_TOPICS, NO_STAY_VALUE, TEXTAREA_CLASS } from "@/app/_lib/constants";
 
 function ContactForm({ name, email, stays, onRestart }: ContactFormWithRestartProps) {
   const [state, formAction, isPending] = useActionState(sendMessageAction, {});
+  const handleSubmit = useFormSubmit(formAction);
   const [topic, setTopic] = useState("");
   const [bookingId, setBookingId] = useState("");
   const [body, setBody] = useState("");
@@ -25,7 +27,7 @@ function ContactForm({ name, email, stays, onRestart }: ContactFormWithRestartPr
   if (state.notice) return <ContactSent email={state.notice} onRestart={onRestart} />;
 
   return (
-    <form action={formAction} noValidate className="flex flex-col gap-7 border border-border bg-card p-6 sm:p-8">
+    <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-7 border border-border bg-card p-6 sm:p-8">
       <div className="grid gap-7 sm:grid-cols-2">
         <Field label="Your name" htmlFor="name" required>
           <Input

@@ -6,6 +6,7 @@ import Field from "@/app/_components/field";
 import FieldError from "@/app/_components/field-error";
 import PasswordInput from "@/app/_components/password-input";
 import SubmitButton from "@/app/_components/submit-button";
+import { useFormSubmit } from "@/app/_hooks/shared/use-form-submit";
 import { changePasswordAction } from "@/app/_lib/actions";
 
 const EMPTY_PASSWORDS = { currentPassword: "", password: "", confirmPassword: "" };
@@ -21,6 +22,7 @@ function ChangePasswordForm({ hasPassword }: ChangePasswordFormProps) {
     if (result.error) toast.error(result.error);
     return result;
   }, {});
+  const handleSubmit = useFormSubmit(formAction);
 
   function bind(name: keyof typeof EMPTY_PASSWORDS) {
     return {
@@ -34,7 +36,7 @@ function ChangePasswordForm({ hasPassword }: ChangePasswordFormProps) {
   }
 
   return (
-    <form action={formAction} noValidate className="space-y-6">
+    <form onSubmit={handleSubmit} noValidate className="space-y-6">
       {hasPassword && (
         <Field label="Current password" htmlFor="currentPassword" required>
           <PasswordInput autoComplete="current-password" {...bind("currentPassword")} />

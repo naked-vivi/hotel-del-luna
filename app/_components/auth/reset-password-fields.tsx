@@ -7,10 +7,12 @@ import FieldError from "@/app/_components/field-error";
 import PasswordInput from "@/app/_components/password-input";
 import SubmitButton from "@/app/_components/submit-button";
 import { useAuthRedirect } from "@/app/_hooks/auth/use-auth-redirect";
+import { useFormSubmit } from "@/app/_hooks/shared/use-form-submit";
 import { resetPasswordAction } from "@/app/_lib/actions";
 
 function ResetPasswordFields({ link }: ResetPasswordFieldsProps) {
   const [state, formAction, isPending] = useActionState(resetPasswordAction, {});
+  const handleSubmit = useFormSubmit(formAction);
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   useAuthRedirect(state.redirectTo);
@@ -21,7 +23,7 @@ function ResetPasswordFields({ link }: ResetPasswordFieldsProps) {
   }, [state]);
 
   return (
-    <form action={formAction} noValidate className="space-y-6">
+    <form onSubmit={handleSubmit} noValidate className="space-y-6">
       <input type="hidden" name="accessToken" value={link.accessToken} />
       <input type="hidden" name="refreshToken" value={link.refreshToken} />
 
