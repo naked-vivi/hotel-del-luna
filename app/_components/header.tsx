@@ -2,8 +2,8 @@ import Link from "next/link";
 import HeaderFrame from "@/app/_components/header-frame";
 import HeaderSearch from "@/app/_components/header-search";
 import Logo from "@/app/_components/logo";
-import NavLink from "@/app/_components/nav-link";
 import SiteMenu from "@/app/_components/site-menu";
+import UserNav from "@/app/_components/user-nav";
 import { APP_NAME } from "@/app/_lib/constants";
 
 function Header() {
@@ -17,7 +17,7 @@ function Header() {
         <HeaderSearch />
         <div className="flex items-center gap-4 sm:gap-6">
           <div className="hidden sm:block">
-            <NavLink name="Guest area" href="/account" />
+            <UserNav />
           </div>
           <SiteMenu />
         </div>

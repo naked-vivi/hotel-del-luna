@@ -85,6 +85,7 @@
     --color-status-neutral-bg: var(--status-neutral-bg);
     --color-status-warning: var(--status-warning);
     --color-status-warning-bg: var(--status-warning-bg);
+    --color-status-upcoming: var(--status-upcoming);
 
     --radius-xs: 0px;
     --radius-sm: 0px;
@@ -143,6 +144,7 @@
     --status-neutral-bg: #F4ECE1;
     --status-warning: #8A5A12;
     --status-warning-bg: #F6EAD3;
+    --status-upcoming: #B23A6E;
 }
 
 .dark {
@@ -191,6 +193,7 @@
     --status-neutral-bg: rgb(198 153 99 / 0.14);
     --status-warning: #E8C27A;
     --status-warning-bg: rgb(232 194 122 / 0.12);
+    --status-upcoming: #F2A3C4;
 }
 
 @layer base {
@@ -226,31 +229,52 @@
   }
 }
 
-.custom-scrollbar::-webkit-scrollbar {
-  width: 5px;
-  height: 5px;
+@utility custom-scrollbar {
+  &::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  &::-webkit-scrollbar-track,
+  &::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    border: 3px solid transparent;
+    background: var(--input);
+    background-clip: padding-box;
+  }
+
+  &::-webkit-scrollbar-thumb:hover {
+    background: var(--gold);
+    background-clip: padding-box;
+  }
+
+  @supports not selector(::-webkit-scrollbar) {
+    scrollbar-width: thin;
+    scrollbar-color: var(--input) transparent;
+  }
 }
 
-.custom-scrollbar::-webkit-scrollbar-track {
-  background: #ffffff;
+@page {
+  size: A4;
+  margin: 0;
 }
 
-.dark .custom-scrollbar::-webkit-scrollbar-track,
-[data-theme='dark'] .custom-scrollbar::-webkit-scrollbar-track {
-  background: var(--card);
-}
+@media print {
+  body {
+    min-height: 0;
+  }
 
-.custom-scrollbar::-webkit-scrollbar-thumb {
-  background: #cccccc;
-}
+  body *:not(:has([data-print-area])):not([data-print-area]):not([data-print-area] *) {
+    display: none !important;
+  }
 
-.dark .custom-scrollbar::-webkit-scrollbar-thumb,
-[data-theme='dark'] .custom-scrollbar::-webkit-scrollbar-thumb {
-  background: #2C3D4F;
-}
-
-.custom-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: #555;
+  [data-print-area] {
+    position: absolute;
+    inset: 0 auto auto 0;
+  }
 }
 
 @keyframes lunar-cycle {

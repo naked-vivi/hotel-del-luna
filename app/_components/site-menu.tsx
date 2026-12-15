@@ -18,7 +18,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/app/_components/ui/sheet";
-import { FOOTER_VISIT_NOTES } from "@/app/_data/landing";
+import { VISIT_NOTES } from "@/app/_data/landing";
 import { APP_NAME, APP_TAGLINE, MENU_LINKS } from "@/app/_lib/constants";
 
 function SiteMenu() {
@@ -52,12 +52,11 @@ function SiteMenu() {
             <MenuEyebrow>{APP_TAGLINE}</MenuEyebrow>
             <nav aria-label="Main navigation">
               <ul>
-                {MENU_LINKS.map(({ name, href }, index) => (
+                {MENU_LINKS.map(({ name, href }) => (
                   <li key={href}>
                     <SiteMenuLink
                       name={name}
                       href={href}
-                      number={String(index + 1).padStart(2, "0")}
                       isActive={href === "/" ? pathname === "/" : pathname.startsWith(href)}
                       onNavigate={close}
                     />
@@ -78,7 +77,7 @@ function SiteMenu() {
           <div className="space-y-4">
             <MenuEyebrow>Visiting</MenuEyebrow>
             <ul className="grid grid-cols-2 gap-x-6 gap-y-3 text-sm text-foreground/80">
-              {FOOTER_VISIT_NOTES.map((note) => (
+              {VISIT_NOTES.map((note) => (
                 <li key={note}>{note}</li>
               ))}
             </ul>

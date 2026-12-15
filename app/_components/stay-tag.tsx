@@ -1,20 +1,10 @@
-import { isPast } from "date-fns";
 import { cn } from "cn";
-import { TAG_CLASS } from "@/app/_lib/constants";
+import { STATUS_TAG_CLASSES, STATUS_TAG_LABELS, TAG_CLASS } from "@/app/_lib/constants";
+import { stayPhase } from "@/app/_lib/helpers";
 
-function StayTag({ startDate }: StayTagProps) {
-  const past = isPast(new Date(startDate));
-
-  return (
-    <span
-      className={cn(
-        TAG_CLASS,
-        past ? "bg-status-neutral-bg text-status-neutral" : "bg-status-success-bg text-status-success"
-      )}
-    >
-      {past ? "Past" : "Upcoming"}
-    </span>
-  );
+function StayTag({ booking }: StayTagProps) {
+  const phase = stayPhase(booking);
+  return <span className={cn(TAG_CLASS, STATUS_TAG_CLASSES[phase])}>{STATUS_TAG_LABELS[phase]}</span>;
 }
 
 export default StayTag;
