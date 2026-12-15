@@ -1,64 +1,66 @@
 import Image from "next/image";
 import Link from "next/link";
-import { format, isToday } from "date-fns";
+import { format, parseISO } from "date-fns";
 import CabinNumber from "@/app/_components/cabin-number";
-import DeleteReservation from "@/app/_components/delete-reservation";
+import ReservationActions from "@/app/_components/account/reservation-actions";
+import ReservationFact from "@/app/_components/account/reservation-fact";
+import ReviewPrompt from "@/app/_components/account/review-prompt";
 import StayTag from "@/app/_components/stay-tag";
-import { EditIcon } from "@/app/_components/icons/icons";
-import { formatDistanceFromNow } from "@/app/_lib/helpers";
+import { LABEL_CLASS } from "@/app/_lib/constants";
+import { daysUntilLabel, formatClock, formatCurrency, formatStayDates, stayPhase } from "@/app/_lib/helpers";
 
 function ReservationCard({ booking }: ReservationCardProps) {
-  const {
-    id,
-    startDate,
-    endDate,
-    numNights,
-    totalPrice,
-    numGuests,
-    created_at,
-    cabins: { name, image },
-  } = booking;
+  const { id, startDate, endDate, numNights, numGuests, totalPrice, hasBreakfast, isPaid, status, created_at, cabins } =
+    booking;
+  const isUpcoming = stayPhase(booking) === "upcoming";
 
   return (
-    <li className="flex flex-col border border-border bg-card sm:flex-row">
-      <div className="relative aspect-video border-b border-border sm:aspect-square sm:w-36 sm:border-r sm:border-b-0">
-        <Image fill src={image} alt={`Cabin ${name}`} sizes="(min-width: 640px) 144px, 100vw" className="object-cover" />
-      </div>
-
-      <div className="flex grow flex-col gap-3 px-6 py-5">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <h3 className="text-xl font-light text-foreground">
-            {numNights} nights in <CabinNumber name={name} />
-          </h3>
-          <StayTag startDate={startDate} />
+    <li className="@container border border-border bg-card">
+      <div className="grid @xl:grid-cols-[14rem_1fr]">
+        <div className="relative aspect-video @xl:aspect-auto @xl:min-h-56">
+          <Image fill src={cabins.image} alt={`Cabin ${cabins.name}`} sizes="(min-width: 640px) 224px, 100vw" className="object-cover" />
         </div>
 
-        <p className="text-sm text-muted-foreground">
-          {format(new Date(startDate), "EEE, MMM dd yyyy")} (
-          {isToday(new Date(startDate)) ? "Today" : formatDistanceFromNow(startDate)}) &mdash;{" "}
-          {format(new Date(endDate), "EEE, MMM dd yyyy")}
-        </p>
+        <div className="flex min-w-0 flex-col gap-6 p-6 sm:p-7">
+          <div className="flex items-start justify-between gap-4">
+            <div className="min-w-0 space-y-3">
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+                <StayTag booking={booking} />
+                {isUpcoming && <span className="text-xs font-semibold text-gold">{daysUntilLabel(startDate)}</span>}
+                {isUpcoming && status === "unconfirmed" && (
+                  <span className="text-xs text-muted-foreground">
+                    {booking.arrivalTime
+                      ? `Checked in online · arriving ${formatClock(booking.arrivalTime)}`
+                      : "Awaiting confirmation"}
+                  </span>
+                )}
+              </div>
+              <h3 className="text-3xl leading-none text-foreground">
+                <Link
+                  href={`/account/reservations/${id}`}
+                  className="transition-colors hover:text-gold focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-ring"
+                >
+                  <CabinNumber name={cabins.name} />
+                </Link>
+              </h3>
+              <p className="text-sm text-muted-foreground">{formatStayDates(startDate, endDate)}</p>
+            </div>
+            <ReservationActions booking={booking} />
+          </div>
 
-        <div className="mt-auto flex flex-wrap items-baseline gap-x-5 gap-y-1">
-          <p className="text-xl font-extralight text-foreground tabular-nums">${totalPrice}</p>
-          <p className="text-sm text-muted-foreground">
-            {numGuests} guest{numGuests > 1 && "s"}
-          </p>
-          <p className="ml-auto text-xs text-muted-foreground">
-            Booked {format(new Date(created_at), "EEE, MMM dd yyyy, p")}
+          <dl className="grid grid-cols-2 gap-x-6 gap-y-5 border-t border-border pt-5 @4xl:grid-cols-4">
+            <ReservationFact label="Nights">{numNights}</ReservationFact>
+            <ReservationFact label="Guests">{numGuests}</ReservationFact>
+            <ReservationFact label="Breakfast">{hasBreakfast ? "Included" : "Not added"}</ReservationFact>
+            <ReservationFact label="Total">{formatCurrency(totalPrice)}</ReservationFact>
+          </dl>
+
+          <ReviewPrompt booking={booking} />
+
+          <p className={LABEL_CLASS}>
+            Booked {format(parseISO(created_at), "d MMM yyyy")} &middot; {isPaid ? "Paid" : "Pay on arrival"}
           </p>
         </div>
-      </div>
-
-      <div className="flex border-t border-border sm:w-32 sm:flex-col sm:border-t-0 sm:border-l">
-        <Link
-          href={`/account/reservations/edit/${id}`}
-          className="flex grow items-center gap-2 border-r border-border px-4 py-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-muted-foreground transition-colors hover:bg-muted/50 hover:text-foreground sm:border-r-0 sm:border-b"
-        >
-          <EditIcon className="size-4" />
-          <span className="pt-0.5">Edit</span>
-        </Link>
-        <DeleteReservation bookingId={id} />
       </div>
     </li>
   );
