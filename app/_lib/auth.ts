@@ -55,7 +55,7 @@ async function refreshSupabaseToken(token: JWT): Promise<JWT> {
   return withSupabaseTokens(token, toSupabaseTokens(data.session));
 }
 
-export const { handlers, auth, signIn, signOut } = NextAuth({
+export const { handlers, auth, signIn } = NextAuth({
   providers,
   trustHost: true,
   session: { strategy: "jwt" },

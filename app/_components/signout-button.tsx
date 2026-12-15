@@ -1,17 +1,17 @@
 "use client";
 
 import { useQueryClient } from "@tanstack/react-query";
+import { signOut } from "next-auth/react";
 import { cn } from "cn";
 import ConfirmDialog from "@/app/_components/confirm-dialog";
 import { DoorOutIcon } from "@/app/_components/icons/icons";
-import { signOutAction } from "@/app/_lib/actions";
 import { NAV_TEXT_CLASS } from "@/app/_lib/constants";
 
 function SignOutButton({ collapsed = false }: SignOutButtonProps) {
   const queryClient = useQueryClient();
 
   async function handleSignOut() {
-    await signOutAction();
+    await signOut({ redirect: false });
     queryClient.clear();
     window.location.replace("/");
   }

@@ -3,7 +3,7 @@
 import { headers } from "next/headers";
 import { revalidatePath } from "next/cache";
 import { AuthError } from "next-auth";
-import { isGoogleEnabled, signIn, signOut } from "@/app/_lib/auth";
+import { isGoogleEnabled, signIn } from "@/app/_lib/auth";
 import {
   DataError,
   cancelReservation,
@@ -132,12 +132,6 @@ export async function signInWithGoogleAction(_state: FormState, formData: FormDa
   if (!isGoogleEnabled) return { error: AUTH_ERROR_MESSAGES.google_unavailable };
   await signIn("google", { redirectTo: safeCallbackUrl(formData.get("callbackUrl")) });
   return {};
-}
-
-export async function signOutAction(): Promise<ActionResult> {
-  await signOut({ redirect: false });
-  revalidatePath("/", "layout");
-  return { ok: true, data: undefined };
 }
 
 export async function getReservationsAction(): Promise<Reservation[]> {
@@ -330,8 +324,6 @@ export async function deleteAccountAction(): Promise<ActionResult> {
     return { ok: false, error: messageForCode(ACCOUNT_ERROR_MESSAGES, code, "") };
   }
 
-  await signOut({ redirect: false });
-  revalidatePath("/", "layout");
   return { ok: true, data: undefined };
 }
 

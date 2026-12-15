@@ -1,6 +1,7 @@
 "use client";
 
 import { useQueryClient } from "@tanstack/react-query";
+import { signOut } from "next-auth/react";
 import { toast } from "sonner";
 import ConfirmDialog from "@/app/_components/confirm-dialog";
 import { Button } from "@/app/_components/ui/button";
@@ -15,6 +16,7 @@ function DeleteAccount() {
       toast.error("Your account is still open", { description: result.error });
       return;
     }
+    await signOut({ redirect: false });
     queryClient.clear();
     window.location.replace("/login?closed=1");
   }
