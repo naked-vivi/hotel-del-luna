@@ -108,6 +108,7 @@ The website shares its database with the staff console, [hoteldelluna-console.vi
 - [Tailwind CSS](https://tailwindcss.com) with [shadcn/ui](https://ui.shadcn.com) on [Radix UI](https://www.radix-ui.com)
 - [Zod](https://zod.dev) for form and search validation
 - [React DayPicker](https://daypicker.dev), [Sonner](https://sonner.emilkowal.ski) and [date-fns](https://date-fns.org)
+- Hosted on [Cloudflare Workers](https://workers.cloudflare.com) with [OpenNext](https://opennext.js.org/cloudflare)
 
 ## Project structure
 
@@ -136,6 +137,8 @@ app/
   opengraph-image.jpg  Link-preview image
   robots.ts, sitemap.ts
 proxy.ts               Keeps the sign-in session fresh on every page
+wrangler.jsonc         Cloudflare Workers settings and bindings
+open-next.config.ts    OpenNext settings for Cloudflare
 public/images/         Photos for the home and about pages
 docs/screenshots/      Screenshots for this README
 ```
@@ -157,6 +160,8 @@ npm run dev
 | `npm run start` | Serve the production build |
 | `npm run prod` | Build, then serve the production build |
 | `npm run lint` | Run ESLint |
+| `npm run preview` | Build for Cloudflare and run it locally in the Workers runtime |
+| `npm run deploy` | Build for Cloudflare and deploy with Wrangler |
 
 ### Environment variables
 
@@ -179,11 +184,13 @@ In Supabase, also add `http://localhost:3000/**` and your production address to 
 
 ## Deployment
 
-The site is a standard Next.js app and runs on any host that supports Next.js 16:
+The site runs on [Cloudflare Workers](https://workers.cloudflare.com) through the [OpenNext](https://opennext.js.org/cloudflare) adapter, with every push to `main` built and deployed by Workers Builds:
 
-- **Build command:** `npm run build`
-- **Start command:** `npm run start`
-- **Environment variables:** add the variables above in your host's settings, since `.env.local` isn't committed, and set `NEXT_PUBLIC_SITE_URL` to the live address
+- **Build command:** `npx opennextjs-cloudflare build`
+- **Deploy command:** `npx opennextjs-cloudflare deploy`
+- **Environment variables:** add the variables above as build variables, since `NEXT_PUBLIC_` values are baked in at build time, and add `AUTH_SECRET`, `AUTH_GOOGLE_ID` and `AUTH_GOOGLE_SECRET` as runtime secrets so later deploys keep them
+
+Pages are rendered on each visit, so changes made in the staff console show up straight away. Photos are resized by Cloudflare Images through the `IMAGES` binding in [`wrangler.jsonc`](wrangler.jsonc). To try the Workers build locally, run `npm run preview`.
 
 ## License
 
