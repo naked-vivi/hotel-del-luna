@@ -15,7 +15,7 @@ function Hero() {
       <Image
         src={heroDay}
         fill
-        preload
+        loading="lazy"
         placeholder="blur"
         sizes="100vw"
         quality={90}
@@ -26,6 +26,7 @@ function Hero() {
         src={heroNight}
         fill
         preload
+        fetchPriority="high"
         placeholder="blur"
         sizes="100vw"
         quality={90}
