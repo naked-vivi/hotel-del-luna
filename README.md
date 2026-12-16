@@ -10,6 +10,7 @@
 
 - [How I built it](#how-i-built-it)
 - [Screenshots](#screenshots)
+- [Performance and SEO](#performance-and-seo)
 - [Features](#features)
 - [Tech stack](#tech-stack)
 - [Project structure](#project-structure)
@@ -57,6 +58,17 @@ The website shares its database with the staff console, [hoteldelluna-console.vi
 | --- | --- |
 | ![Forgot password page beside a lantern-lit path](docs/screenshots/forgot-password.png) | ![404 page that reads This room does not exist](docs/screenshots/not-found.png) |
 
+## Performance and SEO
+
+Measured with [Lighthouse](https://developer.chrome.com/docs/lighthouse) on the live site in December 2026: 100 for accessibility, best practices and SEO on both phones and desktop, 98 for performance on desktop and 90 or more on mobile across five runs.
+
+| Mobile | Desktop |
+| --- | --- |
+| ![Lighthouse on mobile: 91 performance, 100 accessibility, 100 best practices, 100 SEO](docs/screenshots/lighthouse-mobile.png) | ![Lighthouse on desktop: 98 performance, 100 accessibility, 100 best practices, 100 SEO](docs/screenshots/lighthouse-desktop.png) |
+
+- Every public page has its own title, description and canonical link, with a share image for link previews, a sitemap and robots rules
+- The hero photo is preloaded at high priority, photos are resized by Cloudflare Images, and the page never jumps while it loads
+
 ## Features
 
 **Finding a cabin**
@@ -97,6 +109,7 @@ The website shares its database with the staff console, [hoteldelluna-console.vi
 - A drawing for every empty and error state, and a designed 404 page
 - Notifications for every action, loading states and a button back to the top
 - A title, description and share image for every page, plus a sitemap and robots rules
+- Lighthouse scores of 100 for accessibility, best practices and SEO
 - A layout that works from phones to wide screens
 
 ## Tech stack
