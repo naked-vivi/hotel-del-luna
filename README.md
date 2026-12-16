@@ -67,7 +67,7 @@ Measured with [Lighthouse](https://developer.chrome.com/docs/lighthouse) on the 
 | ![Lighthouse on mobile: 91 performance, 100 accessibility, 100 best practices, 100 SEO](docs/screenshots/lighthouse-mobile.png) | ![Lighthouse on desktop: 98 performance, 100 accessibility, 100 best practices, 100 SEO](docs/screenshots/lighthouse-desktop.png) |
 
 - Every public page has its own title, description and canonical link, with a share image for link previews, a sitemap and robots rules
-- The hero photo is preloaded at high priority, photos are resized by Cloudflare Images, and the page never jumps while it loads
+- Pages render on the server, the hero photo is preloaded first, Cloudflare Images serves each photo at the size the screen needs, and a full-height loader keeps the layout from shifting while content streams in
 
 ## Features
 
