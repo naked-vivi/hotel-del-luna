@@ -3,7 +3,7 @@ import { APP_NAME } from "@/app/_lib/constants";
 
 function PageLoader({ message = "Preparing the house" }: PageLoaderProps) {
   return (
-    <div role="status" aria-live="polite" className="grid min-h-[50svh] place-items-center py-16">
+    <div role="status" aria-live="polite" className="grid min-h-svh place-items-center py-16">
       <div className="flex flex-col items-center gap-10">
         <LunarCycle className="size-20" />
         <div className="space-y-3 text-center">
